@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Spark / Delta local
+spark-warehouse/
+metastore_db/
+derby.log
+data/landing/
+
+# Testes / cobertura / lint
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Databricks
+.databricks/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

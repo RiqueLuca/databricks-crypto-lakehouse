@@ -1,0 +1,23 @@
+[project]
+name = "crypto-analytics-lakehouse"
+version = "0.1.0"
+description = "Lakehouse Medallion de criptoativos com Databricks, Delta Lake e CoinGecko"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]

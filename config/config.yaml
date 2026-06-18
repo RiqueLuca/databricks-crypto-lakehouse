@@ -1,0 +1,54 @@
+# ============================================================
+# Crypto Analytics Lakehouse - Configuração central
+# ============================================================
+# Todos os parâmetros do pipeline ficam aqui para evitar
+# valores "hardcoded" no código. Em produção no Databricks,
+# segredos (ex.: API key Pro) devem vir do Databricks Secrets.
+# ============================================================
+
+project:
+  name: crypto-analytics-lakehouse
+  owner: "Henrique Luca"
+  timezone: "America/Sao_Paulo"
+
+# ---------- API CoinGecko ----------
+api:
+  base_url: "https://api.coingecko.com/api/v3"
+  endpoint: "/coins/markets"
+  params:
+    vs_currency: "usd"
+    order: "market_cap_desc"
+    per_page: 100
+    page: 1
+    sparkline: false
+    price_change_percentage: "24h"
+  # CoinGecko free tier: ~10-30 req/min. Mantemos retries com backoff.
+  request_timeout_seconds: 30
+  max_retries: 5
+  backoff_base_seconds: 2
+  # Header opcional para plano Pro (lido via Databricks Secrets em produção)
+  api_key_secret_scope: "coingecko"
+  api_key_secret_key: "api_key"
+
+# ---------- Unity Catalog ----------
+unity_catalog:
+  catalog: "crypto_lakehouse"
+  schemas:
+    bronze: "bronze"
+    silver: "silver"
+    gold: "gold"
+  volume: "landing"          # Volume gerenciado p/ payload bruto (JSON)
+
+# ---------- Tabelas ----------
+tables:
+  bronze_markets: "bronze.coins_markets_raw"
+  silver_markets: "silver.coins_markets"
+  gold_daily_metrics: "gold.fact_market_daily"
+  gold_dim_coin: "gold.dim_coin"
+  gold_top_movers: "gold.top_movers_daily"
+  gold_market_overview: "gold.market_overview_daily"
+
+# ---------- Storage local (modo dev/local Spark) ----------
+local:
+  warehouse_dir: "./spark-warehouse"
+  landing_dir: "./data/landing"

@@ -1,0 +1,35 @@
+# ============================================================
+# Databricks Asset Bundle (DAB)
+# Define o projeto como infraestrutura-como-código: jobs, clusters
+# e ambientes (dev/prod) versionados no Git e implantáveis via CLI:
+#
+#   databricks bundle validate
+#   databricks bundle deploy -t dev
+#   databricks bundle run crypto_lakehouse_daily -t dev
+# ============================================================
+bundle:
+  name: crypto-analytics-lakehouse
+
+include:
+  - resources/*.yml
+
+# Variáveis reaproveitadas pelos recursos (ver resources/crypto_lakehouse_job.yml)
+variables:
+  catalog:
+    description: Unity Catalog de destino
+    default: crypto_lakehouse
+
+targets:
+  dev:
+    mode: development      # prefixa recursos com [dev <user>] e pausa schedules
+    default: true
+    workspace:
+      host: https://adb-XXXXXXXXXXXX.X.azuredatabricks.net   # <-- ajuste
+
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-XXXXXXXXXXXX.X.azuredatabricks.net   # <-- ajuste
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: crypto_lakehouse

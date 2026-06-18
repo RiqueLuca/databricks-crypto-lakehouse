@@ -1,0 +1,7 @@
+# Dependências de desenvolvimento/teste.
+-r requirements.txt
+pytest==8.2.2
+pytest-cov==5.0.0
+chispa==0.10.1          # asserts de igualdade entre DataFrames Spark
+ruff==0.5.5             # linter + formatter
+responses==0.25.3       # mock de chamadas HTTP nos testes do cliente
